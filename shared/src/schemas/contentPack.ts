@@ -136,7 +136,7 @@ export const PlaybookDefSchema = z.object({
   blurb: z.string().default(""),
   ratingsLines: z.array(RatingsLineSchema),
   luckMax: z.number().int().min(0).default(7),
-  harmTrack: HarmTrackSchema.default({}),
+  harmTrack: HarmTrackSchema.prefault({}),
   looks: z.array(z.array(z.string())).default([]),
   moves: z.array(MoveDefSchema),
   movesToPick: z.number().int().min(0),

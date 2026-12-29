@@ -310,6 +310,16 @@ describe("ContentPackSchema", () => {
     ).toThrow();
   });
 
+  it("accepts a pack id without RFC 9562 version and variant bits", () => {
+    const pack = ContentPackSchema.parse({
+      id: "11111111-1111-1111-1111-111111111111",
+      name: "Test Pack",
+      author: "Test Author",
+      version: "1.0.0"
+    });
+    expect(pack.id).toBe("11111111-1111-1111-1111-111111111111");
+  });
+
   it("defaults the reference-content fields on a minimal pack", () => {
     const pack = ContentPackSchema.parse({
       id: "00000000-0000-4000-8000-000000000001",

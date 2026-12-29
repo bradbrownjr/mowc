@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { Router, type Request, type Response } from "express";
-import type { ZodTypeAny } from "zod";
+import type { ZodType } from "zod";
 import {
   BystanderSchema,
   CharacterMigrateRequestSchema,
@@ -31,7 +31,7 @@ import type { EntitiesRepo, EntityEnvelope } from "./repo.js";
  * their own schemas so a monster op can never be silently accepted as (or
  * validated against) a character.
  */
-const ENTITY_SCHEMAS: Record<SyncEntityType, ZodTypeAny> = {
+const ENTITY_SCHEMAS: Record<SyncEntityType, ZodType<Record<string, unknown>>> = {
   character: CharacterSchema.strict(),
   mystery: MysterySchema.strict(),
   monster: MonsterSchema.strict(),
@@ -116,7 +116,7 @@ interface SyncScope {
   /** Forced onto every merged row's `campaignId`: the bucket id for a campaign, null for standalone. */
   payloadCampaignId: string | null;
   /** The strict schema for a pushed op's type, or undefined if this scope forbids that type. */
-  schemaFor(type: SyncEntityType): ZodTypeAny | undefined;
+  schemaFor(type: SyncEntityType): ZodType<Record<string, unknown>> | undefined;
   canView(ownerUserId: string | undefined, revealed: boolean | undefined): boolean;
   canEdit(ownerUserId: string | undefined): boolean;
 }
@@ -233,7 +233,7 @@ function applyPushOps(
     }
     // Authorize the resulting row too, so a hunter cannot reassign a
     // character to (or away from) another user, or write a Keeper-only entity.
-    if (!scope.canEdit(ownerOf(validated.data as Record<string, unknown>))) {
+    if (!scope.canEdit(ownerOf(validated.data))) {
       continue;
     }
 

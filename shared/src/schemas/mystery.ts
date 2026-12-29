@@ -23,7 +23,7 @@ export const MysterySchema = z.object({
   concept: z.string().default(""),
   hook: z.string().default(""),
   status: MysteryStatusSchema.default("draft"),
-  countdown: CountdownSchema.default({}),
+  countdown: CountdownSchema.prefault({}),
   locationIds: z.array(UuidSchema).default([]),
   monsterIds: z.array(UuidSchema).default([]),
   minionIds: z.array(UuidSchema).default([]),
